@@ -1,0 +1,8 @@
+numaker-m467-canfd
+
+src/main.c is SampleCode/StdDriver/CANFD_CANFD_TxRxINT/main.c from the Nuvoton
+M460 Series BSP v3.00.005 (https://github.com/OpenNuvoton/m460bsp).
+Copyright (C) 2021 Nuvoton Technology Corp. Licensed under Apache-2.0.
+Changes made in this repository are listed at the top of that file.
+
+This is not an official Nuvoton project.
