@@ -9,6 +9,12 @@ DEVICE  := $(BSP)/Library/Device/Nuvoton/m460
 DRIVER  := $(BSP)/Library/StdDriver
 LDFILE  := $(DEVICE)/Source/GCC/gcc_arm.ld
 
+ifeq ($(filter bsp clean,$(MAKECMDGOALS)),)
+ifeq ($(wildcard $(LDFILE)),)
+$(error Nuvoton BSP not found in "$(BSP)". Run "make bsp" first or set BSP=/path/to/m460bsp)
+endif
+endif
+
 VENDOR  := $(DEVICE)/Source/system_m460.c \
            $(addprefix $(DRIVER)/src/,clk.c sys.c uart.c gpio.c retarget.c canfd.c)
 OBJS    := $(BUILD)/main.o $(BUILD)/startup_m460.o \

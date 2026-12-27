@@ -5,4 +5,7 @@ M460 Series BSP v3.00.005 (https://github.com/OpenNuvoton/m460bsp).
 Copyright (C) 2021 Nuvoton Technology Corp. Licensed under Apache-2.0.
 Changes made in this repository are listed at the top of that file.
 
+The build files and documentation are Copyright (C) 2026 Uğur Özdemir, also
+licensed under Apache-2.0.
+
 This is not an official Nuvoton project.
