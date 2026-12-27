@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Arm GCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+
+      - name: Fetch the Nuvoton BSP
+        run: make bsp
+
+      - name: Build
+        run: make
+
+      # The image must hold the CAN FD interrupt handler, not the weak default one.
+      - name: Check the image
+        run: |
+          arm-none-eabi-nm build/m467-canfd.elf | grep -E ' T CANFD00_IRQHandler$'
+          test -s build/m467-canfd.bin
