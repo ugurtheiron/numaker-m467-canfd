@@ -5,6 +5,10 @@
  *
  * @copyright SPDX-License-Identifier: Apache-2.0
  * @copyright Copyright (C) 2021 Nuvoton Technology Corp. All rights reserved.
+ *
+ * Modified 2026 for the NuMaker-IoT-M467 board: CAN FD0 is routed to PJ11 (RXD)
+ * and PJ10 (TXD), where the on-board transceiver is connected. The original
+ * sample uses PC4 and PC5.
  ******************************************************************************/
 #include "stdio.h"
 #include "string.h"
@@ -132,9 +136,9 @@ void SYS_Init(void)
     SET_UART0_TXD_PB13();
 
 #if (CANFD_MODULE == 0)
-    /* Set PC multi-function pins for CAN FD0 RXD and TXD */
-    SET_CAN0_RXD_PC4();
-    SET_CAN0_TXD_PC5();
+    /* CAN FD0 RXD and TXD go to the on-board transceiver of the NuMaker-IoT-M467 */
+    SET_CAN0_RXD_PJ11();
+    SET_CAN0_TXD_PJ10();
 #elif (CANFD_MODULE == 1)
     /* Set PC multi-function pins for CAN FD1 RXD and TXD */
     SET_CAN1_RXD_PC2();
