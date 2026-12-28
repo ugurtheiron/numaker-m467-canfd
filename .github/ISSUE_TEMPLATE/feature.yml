@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. This project is Nuvoton's interrupt-driven CAN FD sample with one pin change, plus a GCC build.
+        Thanks for the idea. This project is Nuvoton's interrupt-driven CAN FD sample with one pin-mapping change, plus a GCC build.
   - type: textarea
     id: problem
     attributes:

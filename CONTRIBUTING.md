@@ -2,7 +2,7 @@
 
 Thanks for taking the time to look at this project. Bug reports, fixes and small improvements are welcome.
 
-The project is Nuvoton's interrupt-driven CAN FD sample with one pin change, plus a GCC build (see the [README](README.md)). Please do not open public issues for security problems; follow [SECURITY.md](SECURITY.md) instead. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+The project is Nuvoton's interrupt-driven CAN FD sample with one pin-mapping change, plus a GCC build (see the [README](README.md)). Please do not put the details of a security problem in a public issue; follow [SECURITY.md](SECURITY.md) instead. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Before you start
 
