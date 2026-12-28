@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # The toolchain comes from apt and the BSP tag is set in the Makefile, so
+  # GitHub Actions are the only dependency Dependabot can update here.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

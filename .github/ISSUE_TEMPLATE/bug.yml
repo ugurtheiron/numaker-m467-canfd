@@ -1,0 +1,63 @@
+name: Bug report
+description: Something does not build or does not work as documented
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. The **Status** section of the README says what has and has not been run on hardware.
+        Security problems do not belong here; follow SECURITY.md instead.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - src/main.c (CAN FD setup, filters, receive interrupt, serial menu)
+        - Makefile or BSP download
+        - CI
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: tried
+    attributes:
+      label: How far did you get?
+      options:
+        - The build fails
+        - It builds, but I have not run it on a board
+        - I ran it on one board
+        - I ran it on two boards
+        - Not applicable (documentation)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? For a runtime problem, include the keys you pressed on each board.
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Toolchain and OS
+      description: The first line of `arm-none-eabi-gcc --version` and your operating system.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Board setup
+      description: How you flashed the boards, how CANH and CANL are wired and your serial terminal settings. Leave empty for build-only problems.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Commands and output
+      description: The exact commands you ran and the compiler or serial output.
+      render: text
